@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,q\\ge 2$ be integers. For each party $a=1,\\ldots,q$, let $L_a$ be a finite orthonormal basis index set.",
+      "id": "finite-domain",
+      "lean_fragment": "  ∀ (n q : ℕ) [NeZero n], 2 ≤ n → 2 ≤ q →\n    ∀ (L : Fin q → Type) [∀ a, Fintype (L a)] (ψ : ((a : Fin q) → L a) → ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $X=\\prod_{a=1}^q L_a$ and take any complex pure-state amplitude $\\psi:X\\to\\mathbb C$ with $\\sum_{u\\in X}|\\psi(u)|^2=1$.",
+      "id": "unit-state",
+      "lean_fragment": "def MultiEntropyPositivity.IsUnitState {q : ℕ} {L : Fin q → Type*}\n    [∀ a, Fintype (L a)] (ψ : ((a : Fin q) → L a) → ℂ) : Prop :=\n  ∑ x, Complex.normSq (ψ x) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the replica set $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$, let $\\tau_a$ add $1$ in coordinate $a$ for $a<q$, and let $\\tau_q$ be the identity.",
+      "id": "replica-shifts",
+      "lean_fragment": "def MultiEntropyPositivity.shift (n q : ℕ) (c : Fin q)\n    (r : Fin (q - 1) → ZMod n) : Fin (q - 1) → ZMod n :=\n  fun i => if (i : ℕ) = (c : ℕ) then r i + 1 else r i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the replica contraction using the permutations prescribed after Eq. (1.10).\n\n$$\nE_n^{(q)}(\\psi)=\\sum_{x:R\\to X}\\prod_{r\\in R}\n  \\overline{\\psi(x(r))}\\,\n  \\psi\\bigl((x(\\tau_a(r))_a)_{a=1}^{q}\\bigr).\n$$",
+      "id": "replica-contraction",
+      "lean_fragment": "noncomputable def MultiEntropyPositivity.E (n q : ℕ) [NeZero n]\n    {L : Fin q → Type*} [∀ a, Fintype (L a)]\n    (ψ : ((a : Fin q) → L a) → ℂ) : ℂ :=\n  ∑ x : (Fin (q - 1) → ZMod n) → ((a : Fin q) → L a),\n    ∏ r : Fin (q - 1) → ZMod n, star (ψ (x r)) *\n      ψ (fun a => x (MultiEntropyPositivity.shift n q a r) a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $E_n^{(q)}(\\psi)$ a strictly positive real number for every such choice?",
+      "id": "strict-real-positivity",
+      "lean_fragment": "      MultiEntropyPositivity.IsUnitState ψ →\n        0 < (MultiEntropyPositivity.E n q ψ).re ∧ (MultiEntropyPositivity.E n q ψ).im = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ed00683611564d66f1baeccd77443763f56c227a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the universal question with arbitrary finite local bases, the specified periodic replica shifts, and strict real positivity. A single normalized state with a negative real contraction answers the question in the negative.",
+      "credit": "Abhijit Gadde, Shraiyance Jain, Vineeth Krishna, Harshal Kulkarni, and Trakshu Sharma posed the positivity question in Section Seven of their 2023 preprint. Trureturing contributors later refuted it at replica order four using the normalized totally antisymmetric state of three qutrits.",
+      "motivation": "The real logarithm in the definition of Rényi multi-entropy requires a positive real input. The question asks whether every normalized pure state supplies such an input at each integer replica order.",
+      "statement": "Let $n,q\\ge 2$ be integers. For each party $a=1,\\ldots,q$, let $L_a$ be a finite orthonormal basis index set. Write $X=\\prod_{a=1}^q L_a$ and take any complex pure-state amplitude $\\psi:X\\to\\mathbb C$ with $\\sum_{u\\in X}|\\psi(u)|^2=1$. On the replica set $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$, let $\\tau_a$ add $1$ in coordinate $a$ for $a<q$, and let $\\tau_q$ be the identity. Define the replica contraction using the permutations prescribed after Eq. (1.10).\n\n$$\nE_n^{(q)}(\\psi)=\\sum_{x:R\\to X}\\prod_{r\\in R}\n  \\overline{\\psi(x(r))}\\,\n  \\psi\\bigl((x(\\tau_a(r))_a)_{a=1}^{q}\\bigr).\n$$\n\nIs $E_n^{(q)}(\\psi)$ a strictly positive real number for every such choice?",
+      "title": "Positivity of the multi-entropy replica invariant"
+    },
+    "zh": {
+      "contribution": "形式化目标量化任意有限的局部基与归一化复纯态，保留论文指定的周期复制平移，要求收缩值严格为正且为实数。一个收缩值为负实数的归一化纯态即可否证该全称命题。",
+      "credit": "Abhijit Gadde、Shraiyance Jain、Vineeth Krishna、Harshal Kulkarni 和 Trakshu Sharma 在其二〇二三年预印本第七节提出一般正性问题。Trureturing 贡献者后来用三个三能级量子系统的归一化全反对称态，在复制阶数为四时给出了负值反例。",
+      "motivation": "Rényi 多熵的定义要对复制收缩取实对数，因此其输入必须是严格为正的实数。原题询问每个整数复制阶数下，所有归一化纯态是否都满足这个条件。",
+      "statement": "设 $n,q\\ge 2$ 为整数。对第 $a=1,\\ldots,q$ 个子系统，令 $L_a$ 为其有限正交归一基的指标集。记 $X=\\prod_{a=1}^q L_a$，任取满足 $\\sum_{u\\in X}|\\psi(u)|^2=1$ 的复纯态振幅 $\\psi:X\\to\\mathbb C$。在复制指标集 $R=(\\mathbb Z/n\\mathbb Z)^{q-1}$ 上，当 $a<q$ 时令 $\\tau_a$ 将第 $a$ 个坐标加 $1$，并令 $\\tau_q$ 为恒等置换。按式（1.10）之后指定的置换定义复制收缩。\n\n$$\nE_n^{(q)}(\\psi)=\\sum_{x:R\\to X}\\prod_{r\\in R}\n  \\overline{\\psi(x(r))}\\,\n  \\psi\\bigl((x(\\tau_a(r))_a)_{a=1}^{q}\\bigr).\n$$\n\n对上述任意选择，$E_n^{(q)}(\\psi)$ 是否都是严格为正的实数？",
+      "title": "多熵复制不变量的正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225317-951B-GaddeJainKrishnaKulkarniSharmaMultiEntropyPositivity",
+  "review_scope": {
+    "boundary_cases": "Order one collapses the contraction to the already normalized squared norm, as also stated in Section Two, subsection Four. Two parties are included. If any local basis is empty, the squared-norm sum is zero and the normalization premise fails.",
+    "correspondence": {
+      "conclusion": "For all choices satisfying the hypotheses the contraction is a strictly positive real number, encoded by a positive real part and a zero imaginary part.",
+      "correspondence": "Lean uses zero-based party and coordinate labels. The last party has no coordinate to shift. Substitution of the Kronecker-delta identifications in the paper gives the finite sum in the manuscript. Simultaneously negating replica coordinates conjugates each backward translation to the forward translation and leaves the sum unchanged.",
+      "definitions": "A local basis index is drawn from a finite type for each party. The composite index is a dependent tuple. The replica labels form a product of cyclic sets, and the contraction sums over all composite-index assignments and multiplies one conjugate and one shifted amplitude for each replica.",
+      "hypotheses": "The replica order and party count are arbitrarily chosen integers at least two. Each family of finite bases and each complex amplitude with summed squared modulus one is included.",
+      "reviewer": "site-review-yBIzIgtUEbxgkgB1-_z3-Z-LadrAdHcPDBKl42ggbP4",
+      "scope": "The target is the general positivity subquestion posed by the five authors. The nearby question about the relation to coarse-graining monotonicity has its own source location and scope. The later Trureturing result supplies the negative answer.",
+      "source_statement": "Section Seven of the first arXiv version explicitly asks whether the replica invariant is positive in general. Section One, subsection Two defines the invariant and specifies the normalization and permutations."
+    },
+    "dependencies": "The target uses Mathlib finite sums, products, modular arithmetic, complex conjugation, and squared norm. The independent refutation is cited at its fixed Trureturing declaration for the solution submission.",
+    "domains": "Both integer parameters are represented by natural numbers with explicit lower bounds. Every paper basis of finite dimension is representable by a finite index type, and all amplitudes take complex values.",
+    "nonvacuity": "For any allowed order and party count, choosing a singleton local basis for every party and assigning amplitude one gives a normalized state. The positivity assertion therefore has admissible instances.",
+    "preparer": "site-publication-ed00683611564d66f1baeccd77443763f56c227a",
+    "reviewer": "site-review-yBIzIgtUEbxgkgB1-_z3-Z-LadrAdHcPDBKl42ggbP4",
+    "source_sha256": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5",
+    "target_digest": "3eb55f3437cf8fc2165a320b2a80979c2024137ec986ff6c88c7117462084cf9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abhijit Gadde",
+      "Shraiyance Jain",
+      "Vineeth Krishna",
+      "Harshal Kulkarni",
+      "Trakshu Sharma"
+    ],
+    "locator": "§7, printed p. 35 (PDF p. 36), paragraph beginning “The definition (1.11) … requires that the quantity … be positive definite,” specifically the request to prove positivity in general.",
+    "path": "README.md",
+    "prior_credit": "Gadde, Jain, Krishna, Kulkarni, and Sharma posed general positivity in §7. TrureTuring refuted the universal claim at the cited revision using the normalized totally antisymmetric state of three qutrits at n = 4. Its replica invariant is −35/58773123072.",
+    "revision": "ed00683611564d66f1baeccd77443763f56c227a",
+    "sha256": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5"
+  },
+  "source_digest": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5",
+  "sources": {
+    "README.md": {
+      "sha256": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Translate the coordinate belonging to party c whenever it exists. -/\ndef MultiEntropyPositivity.shift (n q : ℕ) (c : Fin q)\n    (r : Fin (q - 1) → ZMod n) : Fin (q - 1) → ZMod n :=\n  fun i => if (i : ℕ) = (c : ℕ) then r i + 1 else r i\n\n/-- The replica contraction for the permutations of Eq. (1.10). -/\nnoncomputable def MultiEntropyPositivity.E (n q : ℕ) [NeZero n]\n    {L : Fin q → Type*} [∀ a, Fintype (L a)]\n    (ψ : ((a : Fin q) → L a) → ℂ) : ℂ :=\n  ∑ x : (Fin (q - 1) → ZMod n) → ((a : Fin q) → L a),\n    ∏ r : Fin (q - 1) → ZMod n, star (ψ (x r)) *\n      ψ (fun a => x (MultiEntropyPositivity.shift n q a r) a)\n\n/-- The pure-state amplitudes have unit squared norm. -/\ndef MultiEntropyPositivity.IsUnitState {q : ℕ} {L : Fin q → Type*}\n    [∀ a, Fintype (L a)] (ψ : ((a : Fin q) → L a) → ℂ) : Prop :=\n  ∑ x, Complex.normSq (ψ x) = 1\n\n/-- The general positivity assertion posed in §7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n q : ℕ) [NeZero n], 2 ≤ n → 2 ≤ q →\n    ∀ (L : Fin q → Type) [∀ a, Fintype (L a)] (ψ : ((a : Fin q) → L a) → ℂ),\n      MultiEntropyPositivity.IsUnitState ψ →\n        0 < (MultiEntropyPositivity.E n q ψ).re ∧ (MultiEntropyPositivity.E n q ψ).im = 0\n",
+    "state": "preparing",
+    "target_digest": "3eb55f3437cf8fc2165a320b2a80979c2024137ec986ff6c88c7117462084cf9"
+  },
+  "target_id": "proposition"
+}

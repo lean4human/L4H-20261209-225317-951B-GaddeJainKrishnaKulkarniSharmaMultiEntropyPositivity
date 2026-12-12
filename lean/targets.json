@@ -24,6 +24,30 @@
           "value": "复制收缩的符号决定式（1.11）中的实对数是否对所有归一化纯态有定义。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one collapses the contraction to the already normalized squared norm, as also stated in Section Two, subsection Four. Two parties are included. If any local basis is empty, the squared-norm sum is zero and the normalization premise fails.",
+        "correspondence": {
+          "conclusion": "For all choices satisfying the hypotheses the contraction is a strictly positive real number, encoded by a positive real part and a zero imaginary part.",
+          "correspondence": "Lean uses zero-based party and coordinate labels. The last party has no coordinate to shift. Substitution of the Kronecker-delta identifications in the paper gives the finite sum in the manuscript. Simultaneously negating replica coordinates conjugates each backward translation to the forward translation and leaves the sum unchanged.",
+          "definitions": "A local basis index is drawn from a finite type for each party. The composite index is a dependent tuple. The replica labels form a product of cyclic sets, and the contraction sums over all composite-index assignments and multiplies one conjugate and one shifted amplitude for each replica.",
+          "hypotheses": "The replica order and party count are arbitrarily chosen integers at least two. Each family of finite bases and each complex amplitude with summed squared modulus one is included.",
+          "reviewer": "site-review-yBIzIgtUEbxgkgB1-_z3-Z-LadrAdHcPDBKl42ggbP4",
+          "scope": "The target is the general positivity subquestion posed by the five authors. The nearby question about the relation to coarse-graining monotonicity has its own source location and scope. The later Trureturing result supplies the negative answer.",
+          "source_statement": "Section Seven of the first arXiv version explicitly asks whether the replica invariant is positive in general. Section One, subsection Two defines the invariant and specifies the normalization and permutations."
+        },
+        "dependencies": "The target uses Mathlib finite sums, products, modular arithmetic, complex conjugation, and squared norm. The independent refutation is cited at its fixed Trureturing declaration for the solution submission.",
+        "domains": "Both integer parameters are represented by natural numbers with explicit lower bounds. Every paper basis of finite dimension is representable by a finite index type, and all amplitudes take complex values.",
+        "evidence": {
+          "audit_sha256": "6c5e3f93a5e71c752dce5911fc99f829e8cae665fb717f379c6ba180e69d77af",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6fad1bf9bd060728e6b4a355750eaf2a7f0a1e5e9e284d2e8e00d89bb01361d5"
+        },
+        "nonvacuity": "For any allowed order and party count, choosing a singleton local basis for every party and assigning amplitude one gives a normalized state. The positivity assertion therefore has admissible instances.",
+        "preparer": "site-publication-ed00683611564d66f1baeccd77443763f56c227a",
+        "reviewer": "site-review-yBIzIgtUEbxgkgB1-_z3-Z-LadrAdHcPDBKl42ggbP4",
+        "source_sha256": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5",
+        "target_digest": "3eb55f3437cf8fc2165a320b2a80979c2024137ec986ff6c88c7117462084cf9"
+      },
       "source": {
         "authors": [
           "Abhijit Gadde",
@@ -38,7 +62,7 @@
         "revision": "ed00683611564d66f1baeccd77443763f56c227a",
         "sha256": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3eb55f3437cf8fc2165a320b2a80979c2024137ec986ff6c88c7117462084cf9"
     }
   }
