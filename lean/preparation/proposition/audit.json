@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Two parties are included. An empty local index type gives an empty joint basis and is excluded by normalization on states.",
+      "clause": "finite-domain",
+      "conclusion": "The final positivity assertion ranges over every permitted finite family, including families whose dimensions differ between parties.",
+      "definitions": "A finite index set at each party represents an orthonormal basis, and the dependent function type is their Cartesian product.",
+      "dependencies": "Lean uses natural-number bounds, finite index types, dependent products, and the nonzero instance for modular replica indexing.",
+      "hypotheses": "The two explicit lower bounds select integer orders and party counts of at least two. The nonzero instance follows from the order bound.",
+      "nonvacuity": "Singleton local index types give one joint basis vector and support the constant amplitude one.",
+      "quantifiers": "Both natural-number parameters are universally quantified before the arbitrary finite family of local types and the amplitude.",
+      "scope_and_credit": "The domain is the finite-dimensional pure-state setting used to define the invariant in the five authors’ original preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty joint basis or the zero amplitude has squared norm zero and cannot satisfy the unit-state premise.",
+      "clause": "unit-state",
+      "conclusion": "The unit-state predicate identifies the states on which the contraction is asserted to be positive real.",
+      "definitions": "For a complex amplitude, Complex.normSq is the squared modulus. Its sum over the joint basis is the squared norm of the state in the product basis.",
+      "dependencies": "The normalization predicate depends on the finite sum and complex squared modulus from Mathlib.",
+      "hypotheses": "The hypothesis is exactly total squared modulus one as required for the normalized state preceding equation one dot nine.",
+      "nonvacuity": "The product basis vector supported at the sole index of singleton local bases satisfies unit normalization.",
+      "quantifiers": "For each finite family the claim admits every complex-valued amplitude that satisfies the unit-state predicate.",
+      "scope_and_credit": "The normalization comes from the original authors’ normalized pure-state expansion in an orthonormal product basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With two parties there is one cyclic coordinate. At order two the forward generator is also its inverse.",
+      "clause": "replica-shifts",
+      "conclusion": "The first parties translate their own coordinate by a generator. The final party has no matching coordinate and fixes every replica.",
+      "definitions": "The first coordinates are cyclic copies of the integers modulo the replica order. Matching a party index increments its coordinate by one.",
+      "dependencies": "Zero-based indexing uses Fin and ZMod. The coordinate test compares underlying natural-number indices.",
+      "hypotheses": "The nonzero order gives a finite residue type, and the lower bound on the party count leaves at least one replica direction.",
+      "nonvacuity": "For any permitted order there is a zero replica and each active shift sends it to the unit vector along its own coordinate.",
+      "quantifiers": "For a fixed permitted order and party count, the translation is specified for every party and every replica label.",
+      "scope_and_credit": "The replica geometry and the last-party identity are prescribed immediately after equation one dot ten by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one, the product has one factor and the sum is the unit squared norm. A singleton local basis makes its party index constant under every shift.",
+      "clause": "replica-contraction",
+      "conclusion": "Eliminating the Kronecker deltas in the printed contraction leaves this same sum. A simultaneous coordinate negation matches the opposite shift convention if replica labels are chosen on the other side of the deltas.",
+      "definitions": "Each factor uses the conjugate amplitude at the unshifted assignment and the ordinary amplitude whose party indices come from their respective shifts.",
+      "dependencies": "Mathlib supplies the finite big operators, complex conjugation through star, and modular arithmetic used by the shifts.",
+      "hypotheses": "The sums and products are finite because both the replica labels and joint basis indices are finite.",
+      "nonvacuity": "When all local bases are singletons and the amplitude is one, the indexed sum and product each evaluate to one.",
+      "quantifiers": "The expression sums over every assignment of a joint basis index to each replica and multiplies over every replica.",
+      "scope_and_credit": "Equation one dot ten specifies the index contraction. The following paragraph selects the translations used in this question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero would fail strict positivity. The order-one case is already one, and the target includes the nontrivial two-party boundary.",
+      "clause": "strict-real-positivity",
+      "conclusion": "The strict inequality on the real part and equality of the imaginary part to zero express exactly a strictly positive real value.",
+      "definitions": "The original quantity is the replica invariant before the real logarithm. Lean expresses membership in the positive real axis by the real and imaginary components.",
+      "dependencies": "The real and imaginary projections and their ordered real comparisons are supplied by Mathlib. The later refutation checks a negative real part.",
+      "hypotheses": "The implication takes unit normalization as a premise, together with the earlier lower bounds and finite bases.",
+      "nonvacuity": "Singleton local bases provide a positive example. The fixed upstream counterexample uses a normalized totally antisymmetric state of three qutrits at replica order four.",
+      "quantifiers": "The claim is universal over all permitted parameters and normalized states. A single admissible counterexample disproves it.",
+      "scope_and_credit": "Section Seven assigns the question to the five original authors. The fixed Trureturing result is later credit for the complete negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6fad1bf9bd060728e6b4a355750eaf2a7f0a1e5e9e284d2e8e00d89bb01361d5",
+  "repository": "lean4human/L4H-20261209-225317-951B-GaddeJainKrishnaKulkarniSharmaMultiEntropyPositivity",
+  "reviewer_operation": "site-review-yBIzIgtUEbxgkgB1-_z3-Z-LadrAdHcPDBKl42ggbP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Seven asks for general positivity of the replica invariant. The frozen manuscript covers the finite pure-state domain, state normalization, the full replica lattice and its party-index shifts, the contraction of equation one dot ten, and strict positivity on the real axis. The order-one identity stated in Section Two, subsection Four accounts for the excluded trivial order. The nearby questions about coarse-graining, analytic continuation, and mixed-state monotonicity have separate mathematical conclusions.",
+  "source_digest": "dac3e6a90f65dcfd392082ad332fba09ba2e91d5d981abaefc4b5b7d1f4701d5",
+  "target_id": "proposition"
+}
